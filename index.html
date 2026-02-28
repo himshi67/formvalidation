@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form Validation</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+        }
+        label {
+            font-size: 18px;
+            font-style: italic;
+        }
+        input[type="text"], input[type="date"], input[type="password"] {
+            font-size: large;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: large;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .valid {
+            color: green;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <form id="myForm">
+        <h1>Form Validation</h1>
+        
+        <div>
+            <label for="firstName">Enter your first name:</label><br>
+            <input type="text" id="firstName" class="firstName" />
+            <div id="firstNameError" class="error"></div>
+        </div><br>
+        
+        <div>
+            <label for="lastName">Enter your last name:</label><br>
+            <input type="text" id="lastName" class="lastName" />
+            <div id="lastNameError" class="error"></div>
+        </div><br>
+        
+        <div>
+            <label for="dob">Enter your date of birth:</label><br>
+            <input type="date" id="dob" class="dob" />
+            <div id="dobError" class="error"></div>
+        </div><br>
+        
+        <div>
+            <label for="password">Enter your password:</label><br>
+            <input type="password" id="password" class="password" />
+            <div id="passwordError" class="error"></div>
+        </div><br>
+        
+        <input type="submit" value="Submit" />
+    </form>
+
+    <script>
+        const form = document.getElementById('myForm');
+        
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            let isValid = true;
+            
+            //Clear messages
+            document.querySelectorAll('.error').forEach(errorDiv => errorDiv.textContent = '');
+            
+            //Input values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const dob = document.getElementById('dob').value;
+            const password = document.getElementById('password').value;
+            
+            //first name
+            if (firstName === "") {
+                document.getElementById('firstNameError').textContent = "Your first name cannot be empty.";
+                isValid = false;
+            }
+            //last name
+            if (lastName === "") {
+                document.getElementById('lastNameError').textContent = "Your last name cannot be empty.";
+                isValid = false;
+            }
+            
+            //DoB
+            if (dob === "") {
+                document.getElementById('dobError').textContent = "Please enter a valid date of birth.";
+                isValid = false;
+            }
+            
+            //Password
+            if (password === "") {
+                document.getElementById('passwordError').textContent = "Please enter a password.";
+                isValid = false;
+            } else if (password.length < 8) {
+                document.getElementById('passwordError').textContent = "Password must be at least 8 characters.";
+                isValid = false;
+            } else {
+                // Strength of Password
+                document.getElementById('passwordError').textContent = "Password is strong!";
+                document.getElementById('passwordError').classList.add('valid');
+            }
+            
+            // If all valid, submit
+            if (isValid) {
+                alert(`Form submitted successfully!\n\nName: ${firstName} ${lastName}\nDOB: ${dob}`);
+            } else {
+                alert("Please fix the errors in the form before submitting.");
+            }
+        });
+    </script>
+</body>
+</html>
